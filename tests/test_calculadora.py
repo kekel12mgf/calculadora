@@ -11,7 +11,7 @@ class TestCalculadora(unittest.TestCase):
         self.assertEqual(subtrair(10, 4), 6)
 
     def test_multiplicar(self):
-        self.assertEqual(multiplicar(3, 4), 13)
+        self.assertEqual(multiplicar(3, 4), 12)
 
     def test_dividir(self):
         self.assertEqual(dividir(8, 2), 4)
