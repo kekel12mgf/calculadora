@@ -1,3 +1,6 @@
+import math
+
+
 def somar(a, b):
     return a + b
 
@@ -14,3 +17,13 @@ def dividir(a, b):
     if b == 0:
         raise ValueError("Não é possível dividir por zero")
     return a / b
+
+
+def potencia(base, expoente):
+    return base ** expoente
+
+
+def raiz_quadrada(numero):
+    if numero < 0:
+        raise ValueError("Não é possível calcular raiz quadrada de número negativo")
+    return math.sqrt(numero)
