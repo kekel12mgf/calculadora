@@ -36,14 +36,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Gerar pacote de build
+      - name: Compilar codigo Python (Build)
         run: |
+          python -m compileall -f src tests
           mkdir -p dist
-          tar -czvf dist/calculadora.tar.gz src tests
-      - name: Guardar artefato de build
+          cp -r src/__pycache__ dist/
+      - name: Guardar artefato compilado
         uses: actions/upload-artifact@v4
         with:
-          name: calculadora-build
+          name: calculadora-compilada
           path: dist/
 
   deploy-staging:
