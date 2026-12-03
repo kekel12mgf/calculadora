@@ -1,17 +1,3 @@
-COMPARACAO ENTRE FERRAMENTAS DE CI/CD: GITHUB ACTIONS VS GITLAB CI
-
-1. Estrutura e Arquivos de Configuracao:
-- GitHub Actions: Configurado por arquivos YAML dentro do diretorio .github/workflows/.
-- GitLab CI: Configurado por um arquivo unico chamado .gitlab-ci.yml na raiz do repositorio.
-
-2. Organizacao da Pipeline:
-- GitHub Actions: Estruturado em Workflows, Jobs e Steps, permitindo reutilizar actions prontas do Marketplace.
-- GitLab CI: Estruturado em Stages (estagios sequenciais), Jobs e Scripts.
-
-3. Gerenciamento de Segredos e Ambientes:
-- GitHub Actions: Segredos sao cadastrados em Settings > Secrets and variables > Actions (${{ secrets.TOKEN_DEPLOY }}) e regras de aprovacao ficam em Environments.
-- GitLab CI: Variaveis sao cadastradas em Settings > CI/CD > Variables ($TOKEN_DEPLOY) e ambientes sao definidos na chave environment de cada job.
-
-4. Entrega Continua vs Deploy Continuo:
-- Entrega Continua (Continuous Delivery): Exige aprovacao manual antes de publicar em producao.
-- Deploy Continuo (Continuous Deployment): Publica automaticamente em producao assim que os testes e o build sao concluídos com sucesso.
+1. Tag anterior (v1.1.1 - Entrega Continua): Ao disparar a pipeline, o deploy em producao ficou pausado em estado "Waiting", exigindo revisao e aprovacao manual antes de concluir a publicacao.
+2. Tag v1.0.1 (Deploy Continuo): Com a remocao dos revisores obrigatorios no ambiente producao, a pipeline executou todas as etapas e publicou automaticamente sem nenhuma intervencao manual.
+3. Conclusao: A diferenca pratica foi a eliminacao da etapa humana de bloqueio entre o build e a producao, tornando a liberacao imediata apos a validacao dos testes e da compilacao.
